@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>☁️ 云端小憩 · 飞行员减压站</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --sky-1: #e8f4f8;
+  --sky-2: #b8dbe3;
+  --sky-3: #7fb9c9;
+  --sky-4: #4a90a4;
+  --sky-5: #2c5f7a;
+  --warm: #f5a623;
+  --calm: #7ec8b8;
+  --text: #2c3e50;
+}
+
+body {
+  font-family: 'Noto Sans SC', -apple-system, 'PingFang SC', sans-serif;
+  background: linear-gradient(180deg, #e8f4f8 0%, #c9e4ed 40%, #a8d0df 100%);
+  min-height: 100vh;
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* 飞机云背景装饰 */
+.clouds {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.cloud {
+  position: absolute;
+  background: rgba(255,255,255,0.6);
+  border-radius: 50%;
+  animation: drift linear infinite;
+}
+.cloud:nth-child(1) {
+  width: 200px; height: 60px;
+  top: 10%; left: -200px;
+  animation-duration: 35s;
+}
+.cloud:nth-child(2) {
+  width: 300px; height: 80px;
+  top: 25%; left: -300px;
+  animation-duration: 45s;
+  animation-delay: -10s;
+}
+.cloud:nth-child(3) {
+  width: 150px; height: 45px;
+  top: 40%; left: -150px;
+  animation-duration: 30s;
+  animation-delay: -20s;
+}
+.cloud:nth-child(4) {
+  width: 250px; height: 70px;
+  top: 60%; left: -250px;
+  animation-duration: 50s;
+  animation-delay: -5s;
+}
+.cloud:nth-child(5) {
+  width: 180px; height: 55px;
+  top: 75%; left: -180px;
+  animation-duration: 38s;
+  animation-delay: -15s;
+}
+@keyframes drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(100vw + 400px)); }
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 20px 16px 100px;
+}
+
+/* 顶部 */
+.header {
+  text-align: center;
+  padding: 30px 0 20px;
+}
+.header .plane {
+  font-size: 48px;
+  display: block;
+  margin-bottom: 8px;
+  animation: float 3s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.header h1 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--sky-5);
+  letter-spacing: 2px;
+}
+.header p {
+  font-size: 13px;
+  color: var(--sky-4);
+  margin-top: 6px;
+  opacity: 0.8;
+}
+
+/* 卡片 */
+.card {
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 20px rgba(44,95,122,0.08);
+  transition: 0.3s;
+}
+.card-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--sky-5);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+  background: rgba(255,255,255,0.5);
+  border-radius: 14px;
+  padding: 4px;
+}
+.tab-btn {
+  flex: 1;
+  padding: 10px 6px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--sky-4);
+  cursor: pointer;
+  transition: 0.3s;
+}
+.tab-btn.active {
+  background: white;
+  color: var(--sky-5);
+  box-shadow: 0 2px 8px rgba(44,95,122,0.1);
+}
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* 情绪检查 */
+.mood-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.mood-btn {
+  padding: 10px 0;
+  border: none;
+  border-radius: 12px;
+  font-size: 24px;
+  background: var(--sky-1);
+  cursor: pointer;
+  transition: 0.2s;
+  text-align: center;
+}
+.mood-btn.selected {
+  background: var(--warm);
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(245,166,35,0.3);
+}
+.mood-label {
+  font-size: 10px;
+  color: var(--sky-4);
+  display: block;
+  margin-top: 2px;
+}
+
+.feel-check {
+  margin-top: 10px;
+}
+.feel-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.feel-tag {
+  padding: 6px 14px;
+  border: 1.5px solid var(--sky-2);
+  border-radius: 20px;
+  font-size: 13px;
+  background: white;
+  color: var(--sky-5);
+  cursor: pointer;
+  transition: 0.2s;
+}
+.feel-tag.selected {
+  background: var(--sky-3);
+  border-color: var(--sky-3);
+  color: white;
+}
+
+/* 呼吸练习 */
+.breath-circle {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  margin: 20px auto;
+  background: linear-gradient(135deg, var(--sky-3), var(--calm));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 4s ease-in-out;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(74,144,164,0.25);
+  position: relative;
+}
+.breath-circle.inhale {
+  transform: scale(1.3);
+  box-shadow: 0 12px 40px rgba(74,144,164,0.35);
+}
+.breath-circle.exhale {
+  transform: scale(1);
+  box-shadow: 0 4px 20px rgba(74,144,164,0.15);
+}
+.breath-circle.hold {
+  transform: scale(1.3);
+}
+.breath-text {
+  font-size: 20px;
+  font-weight: 700;
+  color: white;
+  text-align: center;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+.breath-text .sub {
+  font-size: 13px;
+  font-weight: 400;
+  display: block;
+  margin-top: 4px;
+  opacity: 0.9;
+}
+.breath-controls {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 12px;
+}
+.breath-btn {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.breath-btn.start {
+  background: var(--sky-3);
+  color: white;
+}
+.breath-btn.stop {
+  background: #e74c3c;
+  color: white;
+}
+.breath-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* 5-4-3-2-1 着陆 */
+.grounding-grid {
+  display: grid;
+  gap: 8px;
+}
+.grounding-item {
+  background: var(--sky-1);
+  border-radius: 12px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.grounding-item:hover { background: #d4eaf0; }
+.grounding-item .num {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--sky-4);
+  min-width: 28px;
+}
+.grounding-item .sense { font-size: 14px; color: var(--text); }
+.grounding-item .hint { font-size: 12px; color: var(--sky-4); display: block; margin-top: 2px; }
+.grounding-item .check {
+  margin-left: auto;
+  width: 22px; height: 22px;
+  border: 2px solid var(--sky-2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: 0.2s;
+  font-size: 12px;
+  color: white;
+}
+.grounding-item .check.done {
+  background: var(--calm);
+  border-color: var(--calm);
+}
+
+/* 心情语录 */
+.quote-box {
+  text-align: center;
+  padding: 16px 0;
+}
+.quote-text {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--sky-5);
+  font-style: italic;
+}
+.quote-source {
+  font-size: 12px;
+  color: var(--sky-4);
+  margin-top: 8px;
+  opacity: 0.7;
+}
+
+/* 日志 */
+.log-entry {
+  background: var(--sky-1);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 6px;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.log-entry .time { color: var(--sky-4); font-size: 11px; }
+.log-entry .mood-preview { font-size: 20px; }
+.log-empty {
+  text-align: center;
+  color: var(--sky-4);
+  padding: 30px 0;
+  font-size: 14px;
+}
+
+/* 按钮 */
+.btn-primary {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--sky-3), var(--sky-4));
+  color: white;
+  border: none;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 8px;
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(74,144,164,0.3);
+}
+
+/* 保存提示 */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--sky-5);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 25px;
+  font-size: 14px;
+  opacity: 0;
+  transition: 0.4s;
+  z-index: 100;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* 航空播报风格 */
+.altitude-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--sky-5);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+}
+</style>
+</head>
+<body>
+
+<!-- 云层背景 -->
+<div class="clouds">
+  <div class="cloud"></div>
+  <div class="cloud"></div>
+  <div class="cloud"></div>
+  <div class="cloud"></div>
+  <div class="cloud"></div>
+</div>
+
+<div class="container">
+  <!-- 头部 -->
+  <div class="header">
+    <span class="plane">✈️</span>
+    <h1>云端小憩</h1>
+    <p>你的空中情绪安全港 · 着陆前先照顾好自己</p>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('feel')">💭 感受</button>
+    <button class="tab-btn" onclick="switchTab('breathe')">🌊 呼吸</button>
+    <button class="tab-btn" onclick="switchTab('ground')">🛬 着陆</button>
+    <button class="tab-btn" onclick="switchTab('log')">📖 日志</button>
+  </div>
+
+  <!-- Tab: 感受 -->
+  <div class="tab-content active" id="tab-feel">
+    <div class="card">
+      <div class="card-title">💭 今天的心情怎么样？</div>
+      <div class="mood-grid" id="moodGrid"></div>
+      <div class="feel-check">
+        <div style="font-size:13px;color:var(--sky-4);">如果愿意，可以选几个词描述现在的感受：</div>
+        <div class="feel-tags" id="feelTags"></div>
+      </div>
+      <div style="margin-top:14px;">
+        <textarea id="feelNote" placeholder="随便写两句……（飞行中遇到的事、某个念头、身体的感觉）" style="width:100%;padding:12px;border:1.5px solid var(--sky-2);border-radius:12px;font-size:14px;font-family:inherit;resize:none;height:60px;background:rgba(255,255,255,0.6);"></textarea>
+      </div>
+      <button class="btn-primary" onclick="saveMood()">✈️ 记录此刻感受</button>
+    </div>
+    <div class="card">
+      <div class="card-title">🎧 给自己一分钟</div>
+      <div class="quote-box">
+        <div class="quote-text" id="pilotQuote">「飞行不是逃离地面，而是学会在不同的高度看世界。」</div>
+        <div class="quote-source">—— 给在云端的你</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab: 呼吸 -->
+  <div class="tab-content" id="tab-breathe">
+    <div class="card" style="text-align:center;">
+      <div class="card-title" style="justify-content:center;">🌊 4-7-8 呼吸法</div>
+      <p style="font-size:13px;color:var(--sky-4);margin-bottom:16px;">用你的节奏，深吸 · 屏息 · 慢呼</p>
+      <div class="breath-circle" id="breathCircle" onclick="toggleBreath()">
+        <div class="breath-text" id="breathText">
+          吸气
+          <span class="sub">点击开始</span>
+        </div>
+      </div>
+      <div style="margin-top:16px;font-size:13px;color:var(--sky-4);">
+        <span style="display:inline-block;margin:0 10px;">吸气 4秒</span>
+        <span style="display:inline-block;margin:0 10px;">屏息 7秒</span>
+        <span style="display:inline-block;margin:0 10px;">呼气 8秒</span>
+      </div>
+      <div class="breath-controls">
+        <button class="breath-btn start" id="breathToggle" onclick="toggleBreath()">▶ 开始</button>
+      </div>
+      <p style="font-size:12px;color:var(--sky-4);margin-top:12px;opacity:0.7;">
+        重复几次，直到感觉肩膀松下来
+      </p>
+    </div>
+  </div>
+
+  <!-- Tab: 着陆 -->
+  <div class="tab-content" id="tab-ground">
+    <div class="card">
+      <div class="card-title">🛬 5-4-3-2-1 着陆技术</div>
+      <p style="font-size:13px;color:var(--sky-4);margin-bottom:12px;">当你感到焦虑或思绪纷飞时，用这个练习把自己带回当下。</p>
+      <div class="grounding-grid" id="groundingGrid"></div>
+      <button class="btn-primary" onclick="resetGrounding()" style="margin-top:12px;">🔄 重新来一次</button>
+    </div>
+  </div>
+
+  <!-- Tab: 日志 -->
+  <div class="tab-content" id="tab-log">
+    <div class="card">
+      <div class="card-title">📖 我的情绪日志</div>
+      <div id="moodLogList"></div>
+      <div id="moodLogEmpty" class="log-empty">还没有记录<br>回到「感受」页面，记录下此刻的你吧 🌤️</div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== 情绪词库 (飞行员版) =====
+const pilotQuotes = [
+  '「飞行不是逃离地面，而是学会在不同的高度看世界。」',
+  '「引擎再响，也别忘了听听自己的心跳。」',
+  '「云层之上永远是晴天——情绪也一样。」',
+  '「你不是一个人驾驶这架飞机。你有你的天空，也有你的地面。」',
+  '「每一次安全着陆，都是对自己最好的交代。」',
+  '「允许自己有 turbulence——飞机扛得住，你也一样。」',
+  '「你检查过所有仪表，却常常忘了检查自己的内心。」',
+  '「高度可以控制，速度可以控制，情绪也一样。」',
+  '「驾驶舱外的风景很美，但你心里的风景同样重要。」',
+  '「最难的飞行，是飞越自己的情绪风暴。」',
+];
+
+const moods = [
+  { emoji: '😊', label: '很好' },
+  { emoji: '😌', label: '还好' },
+  { emoji: '😐', label: '一般' },
+  { emoji: '😟', label: '不太好' },
+  { emoji: '😔', label: '糟透了' },
+];
+
+const feelWords = [
+  '疲惫', '焦虑', '孤独', '压力大', '紧张',
+  '烦躁', '麻木', '迷茫', '不安', '想家',
+  '平静', '专注', '感恩', '期待', '释然',
+  '愤怒', '失落', '害怕', '无力', '欣慰'
+];
+
+// ===== 状态 =====
+let selectedMood = null;
+let selectedFeels = [];
+let breathInterval = null;
+let breathRunning = false;
+
+// ===== 初始化 =====
+function init() {
+  renderMoodGrid();
+  renderFeelTags();
+  renderGrounding();
+  renderMoodLog();
+  updateQuote();
+}
+
+// ===== 情绪面板 =====
+function renderMoodGrid() {
+  const grid = document.getElementById('moodGrid');
+  grid.innerHTML = '';
+  moods.forEach((m, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'mood-btn' + (selectedMood === i ? ' selected' : '');
+    btn.innerHTML = `${m.emoji}<span class="mood-label">${m.label}</span>`;
+    btn.onclick = () => selectMood(i);
+    grid.appendChild(btn);
+  });
+}
+
+function selectMood(i) {
+  selectedMood = (selectedMood === i) ? null : i;
+  renderMoodGrid();
+}
+
+function renderFeelTags() {
+  const container = document.getElementById('feelTags');
+  container.innerHTML = '';
+  feelWords.forEach(w => {
+    const tag = document.createElement('span');
+    tag.className = 'feel-tag' + (selectedFeels.includes(w) ? ' selected' : '');
+    tag.textContent = w;
+    tag.onclick = () => {
+      if (selectedFeels.includes(w)) {
+        selectedFeels = selectedFeels.filter(f => f !== w);
+      } else {
+        if (selectedFeels.length < 5) selectedFeels.push(w);
+      }
+      renderFeelTags();
+    };
+    container.appendChild(tag);
+  });
+}
+
+function saveMood() {
+  const note = document.getElementById('feelNote').value.trim();
+  if (selectedMood === null) {
+    showToast('先点一个表情吧 😊');
+    return;
+  }
+  
+  const entry = {
+    time: new Date().toLocaleString('zh-CN', { hour12: false }),
+    mood: moods[selectedMood].emoji,
+    feels: selectedFeels.length > 0 ? selectedFeels.join('、') : '未选',
+    note: note || '（无备注）'
+  };
+  
+  let logs = JSON.parse(localStorage.getItem('pilot_mood_logs') || '[]');
+  logs.unshift(entry);
+  if (logs.length > 50) logs = logs.slice(0, 50);
+  localStorage.setItem('pilot_mood_logs', JSON.stringify(logs));
+  
+  showToast('✅ 已记录，谢谢你照顾自己');
+  selectedMood = null;
+  selectedFeels = [];
+  document.getElementById('feelNote').value = '';
+  renderMoodGrid();
+  renderFeelTags();
+  renderMoodLog();
+}
+
+// ===== 呼吸练习 =====
+function toggleBreath() {
+  if (breathRunning) {
+    stopBreath();
+  } else {
+    startBreath();
+  }
+}
+
+function startBreath() {
+  breathRunning = true;
+  const btn = document.getElementById('breathToggle');
+  btn.textContent = '⏹ 停止';
+  btn.className = 'breath-btn stop';
+  
+  const circle = document.getElementById('breathCircle');
+  const text = document.getElementById('breathText');
+  
+  let phase = 0; // 0: inhale, 1: hold, 2: exhale
+  
+  function step() {
+    if (!breathRunning) return;
+    
+    const phases = [
+      { text: '吸气……', sub: '让空气充满你', cls: 'inhale', duration: 4000 },
+      { text: '屏息……', sub: '你扛得住', cls: 'hold', duration: 7000 },
+      { text: '呼气……', sub: '慢慢放掉', cls: 'exhale', duration: 8000 },
+    ];
+    
+    const p = phases[phase];
+    text.innerHTML = `${p.text}<span class="sub">${p.sub}</span>`;
+    circle.className = 'breath-circle ' + p.cls;
+    
+    phase = (phase + 1) % 3;
+    breathInterval = setTimeout(step, p.duration);
+  }
+  
+  step();
+}
+
+function stopBreath() {
+  breathRunning = false;
+  clearTimeout(breathInterval);
+  const btn = document.getElementById('breathToggle');
+  btn.textContent = '▶ 开始';
+  btn.className = 'breath-btn start';
+  const circle = document.getElementById('breathCircle');
+  circle.className = 'breath-circle';
+  document.getElementById('breathText').innerHTML = '吸气<span class="sub">点击开始</span>';
+}
+
+// ===== 5-4-3-2-1 着陆 =====
+const groundingSteps = [
+  { num: 5, sense: '看', hint: '说出你能看到的 5 样东西' },
+  { num: 4, sense: '触', hint: '感受 4 样你能触摸到的东西' },
+  { num: 3, sense: '听', hint: '仔细听，说出 3 种声音' },
+  { num: 2, sense: '闻', hint: '闻到或感受 2 种气味' },
+  { num: 1, sense: '尝/感', hint: '体会口腔里的 1 种味道或感受' },
+];
+
+function renderGrounding() {
+  const grid = document.getElementById('groundingGrid');
+  const saved = JSON.parse(localStorage.getItem('pilot_grounding_done') || '[]');
+  
+  grid.innerHTML = '';
+  groundingSteps.forEach((step, i) => {
+    const done = saved.includes(i);
+    const div = document.createElement('div');
+    div.className = 'grounding-item';
+    div.onclick = () => toggleGrounding(i);
+    
+    const icons = ['👀', '🤚', '👂', '👃', '👅'];
+    div.innerHTML = `
+      <span style="font-size:20px;">${icons[i]}</span>
+      <div>
+        <strong>${step.num}</strong> — ${step.sense}
+        <span class="hint">${step.hint}</span>
+      </div>
+      <div class="check ${done ? 'done' : ''}">${done ? '✓' : ''}</div>
+    `;
+    grid.appendChild(div);
+  });
+}
+
+function toggleGrounding(i) {
+  let saved = JSON.parse(localStorage.getItem('pilot_grounding_done') || '[]');
+  if (saved.includes(i)) {
+    saved = saved.filter(x => x !== i);
+  } else {
+    saved.push(i);
+  }
+  localStorage.setItem('pilot_grounding_done', JSON.stringify(saved));
+  renderGrounding();
+  
+  if (saved.length === 5) {
+    showToast('🛬 着陆完成，你已经回到了当下');
+  }
+}
+
+function resetGrounding() {
+  localStorage.removeItem('pilot_grounding_done');
+  renderGrounding();
+  showToast('🔄 已重置，再试一次');
+}
+
+// ===== 情绪日志 =====
+function renderMoodLog() {
+  const logs = JSON.parse(localStorage.getItem('pilot_mood_logs') || '[]');
+  const list = document.getElementById('moodLogList');
+  const empty = document.getElementById('moodLogEmpty');
+  
+  list.innerHTML = '';
+  if (logs.length === 0) {
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+  
+  logs.forEach(entry => {
+    const div = document.createElement('div');
+    div.className = 'log-entry';
+    div.innerHTML = `
+      <div>
+        <span class="mood-preview">${entry.mood}</span>
+        <span style="margin-left:6px;font-size:13px;">${entry.feels}</span>
+        ${entry.note && entry.note !== '（无备注）' ? `<div style="font-size:12px;color:var(--sky-4);margin-top:4px;">${entry.note}</div>` : ''}
+      </div>
+      <span class="time">${entry.time}</span>
+    `;
+    list.appendChild(div);
+  });
+}
+
+// ===== 切换 Tab =====
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ===== 随机语录 =====
+function updateQuote() {
+  const q = pilotQuotes[Math.floor(Math.random() * pilotQuotes.length)];
+  document.getElementById('pilotQuote').textContent = q;
+}
+setInterval(updateQuote, 15000); // 15秒换一句
+
+// ===== Toast =====
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toast._timer);
+  toast._timer = setTimeout(() => toast.classList.remove('show'), 2500);
+}
+
+// 启动
+init();
+</script>
+</body>
+</html>
